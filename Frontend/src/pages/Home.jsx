@@ -7,7 +7,15 @@ import { useSelector } from 'react-redux';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import AuthModel from '../components/AuthModel';
-
+import evalImg from "../assets/ai-ans.png"
+import techImg from "../assets/tech.png"
+import confidenceImg from "../assets/confi.png"
+import creditImg from "../assets/credit.png"
+import hrImg from "../assets/HR.png"
+import resumeImg from "../assets/resume.png"
+import pdfImg from "../assets/pdf.png"
+import historyImg from "../assets/history.png"
+import Footer from '../components/Footer'
 function Home() {
   const{userData}=useSelector((state)=>state.user)
   const[showAuth,setShowAuth]=useState(false);
@@ -16,6 +24,7 @@ function Home() {
     <div className='min-h-screen bg-[#f3f3f3] flex flex-col'>
     <Navbar/>
     <div className=' flex-1 px-6 py-20'>
+      <div className=' max-w-6xl mx-auto'>
       <div className='flex justify-center mb-6'>
         <div className='bg-gray-100 text-gray-600 text-sm px-4 py-2 rounded-full flex items-center gap-2'>
           <HiSparkles size={16} className='bg-green-50 text-green-600'></HiSparkles>
@@ -74,8 +83,222 @@ function Home() {
             </motion.button>
           </div>
         </div>
+        { /* 3 boxes*/ }
+        <div className='flex flex-col md:flex-row  justify-center items-center gap-10 mb-28'>
+          {
+            [
+              {
+                icon:<BsRobot size={24} />,
+                step:"STEP 1",
+                title:"Role & Experience Selection",
+                desc:"AI adjusts difficulty based on selected job role."
+              },
+              {
+                icon:<BsMic size={24} />,
+                step:"STEP 2",
+                title:"Smart voice interview",
+                desc:"Dynamic follw-up questions based on your answer."
+  
+              },
+              {
+                icon:<BsClock size={24} />,
+                step:"STEP 3",
+                title:"Timer Based Simulation",
+                desc:"Real interview presssure with time tracking."
+  
+              }
+            ].map((item,index)=>(
+              <motion.div key={index}
+              initial={{ opacity:0 ,y :60}}
+              whileInView={{opacity:1,y:0}}
+              transition={{duration:0.6 +index*0.2}}
+              whileHover={{rotate:0,scale:1.06}}
+
+              className={`*:relative bg-white rounded-3xl border-2 border-green-100 
+              hover:border-green-500 p-10 w-80 max-w-[90%] shadow-md 
+              hover:shadow-2xl
+              transition-all duration-300
+              ${index===0 ? "rotate-[-4deg]":""}
+              ${index===1 ? "rotate-[3deg] md:-mt-6 shadow-xl":""}
+              ${index===2 ? "rotate-[-3deg]":""}
+              `}>
+                <div className='absolute -top-18 left-1/2 -translate-x-1/2  bg-white 
+                border-2 border-green-500 text-green-600 w-16 h-16 rounded-2xl flex
+                items-center justify-center shadow-lg'>
+                  {item.icon}
+
+                </div>
+              <div className='pt-10 text-center'>
+                <div className='inline-block text-xs font-bold tracking-widest 
+                text-green-600 bg-green-50 px-4 py-1.5 rounded-full mb-4'>
+                  {item.step}
+                </div>
+                <h3 className='text-xl font-bold text-gray-800 mb-3 leading-snug'>
+                  {item.title}
+                </h3>
+                <p className='text-sm text-gray-500 leading-relaxed'>
+                  {item.desc}
+                </p>
+              </div>
+              </motion.div>
+            ))
+          }
+        </div>
+      <div className='mb-32'>
+        <motion.h2
+          initial={{ opacity: 0, y: 60 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          viewport={{ once: true }}
+          className='text-4xl font-semibold text-center mb-16'
+        >
+          Advanced AI{" "}
+          <span className='text-green-600'>Capabilities</span>
+        </motion.h2>
+
+         {/* images object */}
+        <div className='grid md:grid-cols-2 gap-10'>
+          {
+            [
+              {
+                image: evalImg,
+                icon: <BsBarChart size={20} />,
+                title: "AI Answer Evaluation",
+                desc: "Scores communication, technical accuracy and confidence."
+              },
+              {
+                image: resumeImg,
+                icon: <BsFileEarmarkText size={20} />,
+                title: "Resume-Based Questions",
+                desc: "Generate personalized interview questions based on your resume."
+              },
+              {
+                image: pdfImg,
+                icon: <BsFileEarmarkText size={20} />,
+                title: "PDF Report Generation",
+                desc: "Download detailed interview performance reports in PDF format."
+              },
+              {
+                image: historyImg,
+                icon: <BsBarChart size={20} />,
+                title: "Interview History",
+                desc: "Access your previous interviews and monitor your progress over time."
+              }
+            ].map((item, index) => (
+              // Your motion.div card goes here
+              <div className='bg-white border border-gray-200 rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all'>
+                <motion.div key={index}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  whileHover={{ scale: 1.02 }}
+                  className='bg-white border border-gray-200 
+                  rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all'> 
+                  <div className=' flex flex-col md:flex-row items-center gap-8'>
+                    <div className=' w-full md:w-1/2 flex-justify-center'>
+                        <img src={item.image} alt={item.title} className='w-full h-auto object-contain max-h-64'/>
+                    </div>
+                    <div className='w-full md:w-1/2'>
+                      <div className='bg-green-50 text-green-600 w-12 h-12 rouned-xl flex itmes-center justify-center mb-6'>
+                        {item.icon}
+                      </div>
+                      <h3 className='font-semibold mb-3 text-xl'>{item.title}</h3>
+                      <p className='text-gray-500 text-sm leading-relaxed'>{item.desc}</p>
+                    </div>
+                  </div>
+              </motion.div>
+
+              </div>
+            ))
+          }
+        </div>
+      </div> 
+      <div className='mb-32'>
+        <motion.h2
+          initial={{ opacity: 0, y: 60 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          viewport={{ once: true }}
+          className='text-4xl font-semibold text-center mb-16'
+        >
+          Multiple Interview {" "}
+          <span className='text-green-600'>Modes</span>
+        </motion.h2>
+
+         {/* images object */}
+        <div className='grid md:grid-cols-2 gap-10'>
+          {
+            [
+                {
+                  image: techImg,
+                  icon: <BsRobot size={20} />,
+                  title: "Technical Interview Mode",
+                  desc: "Practice role-specific technical questions and evaluate your programming and problem-solving skills."
+                },
+                {
+                  image: confidenceImg,
+                  icon: <BsMic size={20} />,
+                  title: "Communication & Confidence Mode",
+                  desc: "Improve your speaking fluency, confidence, clarity and overall communication skills."
+                },
+                {                 
+                    image: creditImg,
+                    icon: <BsBarChart size={20} />,
+                    title: "Flexible Credit System",
+                    desc: "Purchase additional credits to unlock more AI interviews and access premium features."
+                },
+                {
+                  image: hrImg,
+                  icon: <BsRobot size={20} />,
+                  title: "HR Interview Mode",
+                  desc: "Prepare for real-world HR questions covering self-introduction, strengths, weaknesses and behavioral scenarios."
+                },
+              
+            ].map((mode, index) => (
+              // Your motion.div card goes here
+              <div className='bg-white border border-gray-200 rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all'>
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  whileHover={{ y: -6 }}
+                  viewport={{ once: true }}
+                  className='bg-white border border-gray-200 
+                  rounded-2xl p-5 shadow-sm hover:shadow-xl transition-all' >
+                  <div className='flex items-center justify-between gap-4'>
+                    {/* LEFT CONTENT */}
+                    <div className="w-1/2">
+                      <div className='bg-green-50 text-green-600 w-9 h-9 rounded-lg flex items-center justify-center mb-3'>
+                        {mode.icon}
+                      </div>
+                      <h3 className="font-semibold text-lg mb-2 text-gray-800">
+                        {mode.title}
+                      </h3>
+
+                      <p className="text-gray-500 text-xs leading-relaxed">
+                        {mode.desc}
+                      </p>
+                    </div>
+                    {/* RIGHT IMAGE */}
+                    <div className="w-1/2 flex justify-end">
+                      <img
+                        src={mode.image}
+                        alt={mode.title}
+                        className="w-20 h-20 object-contain"
+                      />
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+            ))
+          }
+        </div>
+      </div> 
+    </div>
     </div>
      {showAuth && <AuthModel onClose={()=>setShowAuth(false )}/>}
+      <Footer/>
     </div>
   )
 }
