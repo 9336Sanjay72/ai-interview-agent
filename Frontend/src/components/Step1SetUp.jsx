@@ -10,9 +10,13 @@ import {
 } from "react-icons/fa";
 import axios from 'axios';
 import { serverUrl } from '../App';
+import { useDispatch, useSelector } from 'react-redux';
+import { setUserData } from '../redux/userSlice';
 
 
 function Step1SetUp({onStart}) {
+    const{userData}=useSelector((state)=>state.user)
+    const dispatch=useDispatch();
     const [role, setRole] = useState("");
     const [experience, setExperience] = useState("");
     const [mode, setMode] = useState("Technical");
@@ -23,18 +27,39 @@ function Step1SetUp({onStart}) {
     const [resumeText, setResumeText] = useState("");
     const [analysisDone, setAnalysisDone] = useState(false);
     const [analyzing, setAnalyzing] = useState(false);
-    const handleStart = () => {
-        onStart({
-            role,
+    // const handleStart = () => {
+    //     onStart({
+            // role,
+            // experience,
+            // mode,
+            // projects,
+            // skills,
+            // resumeText
+    //     });
+    // };
+
+const handleStart=async()=>{
+  setLoading(true);
+  try {
+    const result=await axios.post(serverUrl+"/api/interview/generate-questions",{        role,
             experience,
             mode,
             projects,
             skills,
-            resumeText
-        });
-    };
+            resumeText},{withCredentials:true});
+    console.log(result.data);
+    if(userData){
+      dispatch(setUserData({...userData,credits:result.data.creditsLeft}))
+    }
+    setLoading(false);
+    onStart(result.data)
 
 
+  } catch (error) {
+    console.log(error);
+    setLoading(false);
+  }
+}
 const handleUploadResume = async () => {
 
     if (!resumeFile || analyzing) return;
@@ -305,13 +330,13 @@ const handleUploadResume = async () => {
 {/* resume analysis code ends here */}
               <motion.button 
               onClick={handleStart}
-                disabled={!role ||!experience ||analyzing}
+                disabled={!role ||!experience ||analyzing||loading}
                 whileHover={{scale:1.03}}
                 whileTap={{scale:0.95}}
                 className='w-full disabled:bg-gray-600 bg-green-600
               hover:bg-green-700 text-white py-3 rounded-full
               text-lg font-semibold transition duration-300 shadow-md'>
-              Start Interview
+             {loading ? "starting...": "Start Interview"}
           </motion.button>
             </div>
         </motion.div>
