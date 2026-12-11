@@ -7,7 +7,7 @@ import {
   BsArrowUpRight,
   BsStars
 } from 'react-icons/bs'
-
+import { Link } from 'react-router-dom';
 function Footer() {
   return (
     <footer className='bg-[#f3f3f3] px-4 pt-16 pb-6'>
@@ -36,7 +36,7 @@ function Footer() {
             </p>
 
             <div className='flex gap-3 mt-6'>
-              <a href='https://github.com'
+              <a href='https://github.com/9336Sanjay72'
                 target='_blank'
                 rel='noreferrer'
                 className='w-10 h-10 rounded-full bg-gray-100
@@ -45,7 +45,7 @@ function Footer() {
                 <BsGithub size={18} />
               </a>
 
-              <a href='https://linkedin.com'
+              <a href='https://www.linkedin.com/in/sanjaypanchal0975/'
                 target='_blank'
                 rel='noreferrer'
                 className='w-10 h-10 rounded-full bg-gray-100
@@ -63,10 +63,35 @@ function Footer() {
             </h3>
 
             <ul className='space-y-3 text-sm text-gray-500'>
-              <li><a href='#home' className='hover:text-green-600'>Home</a></li>
-              <li><a href='#features' className='hover:text-green-600'>Features</a></li>
-              <li><a href='#about' className='hover:text-green-600'>About Us</a></li>
-              <li><a href='#contact' className='hover:text-green-600'>Contact</a></li>
+
+              <li>
+                <Link
+                  to="/"
+                  onClick={() => window.scrollTo(0, 0)}
+                  className="hover:text-green-600"
+                >
+                  Home
+                </Link>
+              </li>
+
+              <li>
+                <Link to="/features" className='hover:text-green-600 transition-colors'>
+                  Features
+                </Link>
+              </li>
+
+              <li>
+                <Link to="/about" className='hover:text-green-600 transition-colors'>
+                  About Us
+                </Link>
+              </li>
+
+              <li>
+                <Link to="/contact" className='hover:text-green-600 transition-colors'>
+                  Contact
+                </Link>
+              </li>
+
             </ul>
           </div>
 
@@ -108,28 +133,3 @@ function Footer() {
 }
 
 export default Footer
-
-
-// import React from 'react'
-// import { BsRobot } from 'react-icons/bs'
-// function Footer() {
-//   return (
-//     <div className='bg-[#f3f3f3] flex justify-center px-4 pb-10 py-4 pt-10'>
-//         <div className='w-full max-w-6xl bg-white rounded-[24px]
-//          shadow-sm border border-gray-200 py-8 px-3 text-center'>
-//             <div className='flex justify-center items-center gap-3 mb-3'>
-//               <div className='bg-black text-white p-2 rounded-lg'>
-//                 <BsRobot size={16}/>
-//               </div>
-//               <h2>InterviewIQ.AI</h2>
-//             </div>
-//             <p className='text-gray-500 text-sm max-w-xl mx-auto'>
-//                 AI-powered interview preparation platform designed to improve
-//                 communication skills, technical depth and professional confidence.
-//             </p>
-//        </div> 
-//     </div>
-//   )
-// }
-
-// export default Footer

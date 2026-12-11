@@ -21,7 +21,7 @@ function Home() {
   const[showAuth,setShowAuth]=useState(false);
   const navigate=useNavigate()
   return (
-    <div className='min-h-screen bg-[#f3f3f3] flex flex-col'>
+    <div id="home" className='min-h-screen bg-[#f3f3f3] flex flex-col'>
     <Navbar/>
     <div className=' flex-1 px-6 py-20'>
       <div className=' max-w-6xl mx-auto'>
@@ -144,7 +144,8 @@ function Home() {
             ))
           }
         </div>
-      <div className='mb-32'>
+      <div id="features" className='mb-32 scroll-mt-24'>
+    
         <motion.h2
           initial={{ opacity: 0, y: 60 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -298,6 +299,7 @@ function Home() {
     </div>
     </div>
      {showAuth && <AuthModel onClose={()=>setShowAuth(false )}/>}
+      
       <Footer/>
     </div>
   )
